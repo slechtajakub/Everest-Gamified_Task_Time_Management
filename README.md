@@ -1,6 +1,10 @@
+<img src="https://slechtajakub.cz/images/projekt_everestapp.png" width="80%" alt="Everest App Screenshot">
+
 # Everest - Gamified Task & Time Management
 
 A unique web application that transforms task management and time tracking into an interactive Mount Everest expedition. Complete tasks to progress through base camps, overcome challenges, and reach the summit while building productive habits.
+
+On-line: https://www.slechtajakub.cz/everest-app/
 
 ## Project Overview
 
