@@ -1,0 +1,165 @@
+EVEREST - BUILD & ARCHITECTURE DOCUMENTATION
+
+================================================================================
+TECHNICAL ARCHITECTURE
+================================================================================
+
+1. FRONTEND LAYER (React 19 + TypeScript)
+
+Aplikace je postavena na React 19, moderním JavaScriptovém frameworku, s TypeScript
+pro typovou bezpečnost a kontrolu chyb. TypeScript přidává statickou typizaci nad
+JavaScript, což zlepšuje kvalitu kódu, usnadňuje údržbu a snižuje počet chyb při
+vývoji. Frontend je renderován v prohlížeči jako single-page application (SPA).
+
+Tech Stack:
+- React 19 (UI komponenty a state management)
+- TypeScript (typová kontrola)
+- Tailwind CSS (stylování a responsive design)
+- Lucide React (ikonografie)
+
+
+2. BUILD PIPELINE (Node.js + Vite)
+
+Sestavení aplikace probíhá prostřednictvím Vite, moderního build toolu. Vite běží
+v Node.js prostředí během vývojového cyklu a transformuje zdrojový kód do optimalizovaných
+statických souborů. Proces include:
+
+- Transpilaci TypeScriptu na JavaScript
+- Bundlování React komponent
+- Minifikaci CSS a JS
+- Tree-shaking (odstranění nepoužitého kódu)
+- Optimalizaci asset velikostí
+
+Výstupem je dist/ složka obsahující production-ready HTML, CSS a JS, který běží
+přímo v prohlížeči bez dalších závislostí.
+
+
+3. BACKEND API LAYER (PHP REST API)
+
+Backend je implementován v PHP a poskytuje RESTful API interface pro komunikaci
+s frontendovou aplikací. PHP server:
+
+- Přijímá HTTP requesty z frontendu
+- Validuje a zpracovává data
+- Komunikuje s databází
+- Vrací JSON responses
+- Implementuje autentifikaci (JWT tokeny)
+- Zajišťuje bezpečnost a ochranu dat
+
+Architektura:
+- Modulární API strukturu (tasks, users, time-logs, expedition)
+- Middleware pro autentifikaci a validaci
+- Error handling a logging
+- CORS pravidla pro bezpečnost
+
+
+4. DATA PERSISTENCE LAYER (MySQL/MariaDB)
+
+Aplikace využívá relační databázi MySQL (kompatibilní s MariaDB) pro perzistenci všech dat:
+
+Uživatelská data:
+- Přihlašovací účty a autentifikace
+- Profily a preference
+
+Funkční data:
+- Úkoly a jejich stavy
+- Časy strávené na jednotlivých úkolech
+- Historii aktivit
+- Gamifikační systém (body, úrovně, úspěchy)
+- Expedič progress (výška, baze camp info)
+
+Datová schéma je normalizovaná pro efektivnost a integritu dat. Komunikace
+s databází probíhá výhradně přes PHP backend, aby byl zachován bezpečný přístup.
+
+
+================================================================================
+GAMIFICATION LOGIC
+================================================================================
+
+CORE MECHANIC: Height-Based Progression
+
+Fundamentální jednotkou systému je výška v metrech (m), která vizualizuje postup.
+Uživatel "stoupá" na Mount Everest (8848m) splněním úkolů a zaznamenáváním času.
+
+Task Difficulty Levels:
+
+Easy (10m):     Malé, rychlé úkoly (např. 15 min práce)
+              Zvyšují motivaci a tempo
+
+Medium (50m):   Standardní úkoly (1-2 hodiny)
+              Citelný posun na mapě
+
+Hard (100m):    Velké milníky (projekt/úkol na celý den)
+              Věcí výraznější postup a odměna
+
+
+PROGRESSION SYSTEM: Category Leveling
+
+Aplikace sleduje pokrok v jednotlivých kategoriích:
+- Work, Personal, Learning, Health, atd.
+
+Každá kategorie má vlastní level:
+Level = floor(výška_kategorie / 1000) + 1
+
+Psychologický efekt: Uživatel vidí, ve kterých oblastech se vyvíjí, a ve kterých
+stagnuje. Systém tlumě motivuje k vyvážené produktivitě.
+
+
+SUMMIT & PRESTIGE SYSTEM
+
+Vrcholný moment: dosažení 8848m (summit Mount Everestu)
+
+Co se stane:
+- Summit se zaznamenán jako úspěch
+- Počet pokořených vrcholů se zvýší
+- Výška se resetuje, přebytečné metry se přenášejí do nového výstupu
+- Trophy Room se aktualizuje (sbírka medailí a trofejí)
+
+Efekt: New Game+ mechanika motivuje uživatele začít znovu a pokusit se
+překonat svůj předchozí čas a výkony.
+
+
+FOCUS TIMER & PASSIVE PROGRESSION
+
+Dalším zdrojem postupu je Focus Timer - pasivní generování výšky:
+- Každých 60 sekund aktivního soustředění = 1m výšky
+
+Tím se kombinují dva typy motivace:
+- Burst mode (splnění konkrétního úkolu = velký skok)
+- Marathon mode (jen vydržet a pracovat = postupný růst)
+
+Realismus: Vyšplhání na Everest není jen o jednotlivých krocích, ale také o
+schopnosti vydržet v těžkém prostředí.
+
+
+VISUAL FEEDBACK LOOP
+
+Bez vizuální zpětné vazby by byl systém nudný. Aplikace má:
+
+- Avatar pohyb: Reprezentant uživatele se vizuálně posouvá po hoře
+- Checkpoints: Vlajky na 2000m, 4000m, 6000m, 8848m
+- Real-time altitude display: Aktuální výška v metrech
+- Progress bar: Procento cesty k summitu
+- Animace: Plynulé přechody při dosažení milníků
+
+Dopaminový cyklus: Akce (splnění úkolu) = vizuální odměna
+
+
+================================================================================
+DEPLOYMENT
+================================================================================
+
+Frontend: Statické soubory distribuované přes web hosting (Wedos, etc.)
+Backend: PHP běží na webovém serveru s MySQL databází
+API: REST API dostupné na http://domain/api/*
+Frontend komunikuje s backendem přes HTTP/HTTPS
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+Everest je komplexní aplikace kombinující moderní frontend technologie (React, TS)
+s tradičním PHP backendem a MySQL databází. Architektura je navržena pro skalabilitu,
+bezpečnost a dlouhodobou údržbu. Gamifikační systém transformuje abstraktní
+produktivitu do konkrétní, vizuální cesty na svět nejvyšší hory.
